@@ -1,0 +1,6 @@
+flask>=3.0
+gunicorn>=21.0
+python-telegram-bot==21.3
+anthropic>=0.96
+python-dotenv
+requests

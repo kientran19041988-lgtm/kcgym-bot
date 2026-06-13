@@ -3,7 +3,7 @@ KC GYM Messenger Bot — Production Server (Railway / cloud)
 Chỉ xử lý Messenger webhook, không có web chat UI
 """
 import os
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_file
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -16,6 +16,15 @@ VERIFY_TOKEN = os.getenv("MESSENGER_VERIFY_TOKEN", "kcgym_webhook_2024")
 @app.route("/")
 def home():
     return "KC GYM Bot đang chạy 💪", 200
+
+
+@app.route("/logo.png")
+def logo():
+    """Phục vụ logo KC GYM nền trong suốt (cho Canva, design...)"""
+    return send_file(
+        os.path.join(os.path.dirname(__file__), "content", "logo_transparent.png"),
+        mimetype="image/png",
+    )
 
 
 @app.route("/privacy")
